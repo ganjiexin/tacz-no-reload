@@ -1,5 +1,7 @@
 # TaCZ No Reload
 
+<p align="center"><img src="src/main/resources/icon.png" width="160" alt="TaCZ No Reload icon"></p>
+
 给 **TaCZ（Timeless and Classics Zero）** 枪械添加「无需换弹」功能的小型 NeoForge 1.21.1 模组。  
 通过**原版 `/gamerule` 指令**启用，默认关闭，规则随世界存档保存。
 
@@ -25,9 +27,9 @@
 
 ## 安装
 
-1. 从 [Releases](../../releases/latest)（或仓库内 `dist/` 目录）下载 `tacz-no-reload-1.2.0.jar`。
+1. 从 [Releases](../../releases/latest)（或仓库内 `dist/` 目录）下载 `tacz-no-reload-1.2.1.jar`。
 2. 放进 Minecraft 实例的 `mods/` 文件夹。
-3. 启动游戏。模组列表里会出现 **TaCZ No Reload 1.2.0**。
+3. 启动游戏。模组列表里会出现 **TaCZ No Reload 1.2.1**。
 
 联机时服务端和客户端都建议安装（客户端用于同步屏蔽换弹预测动画）。服务端安装后由管理员执行一次规则指令，对全服玩家生效。
 
@@ -70,7 +72,7 @@
 
 ## 从源码构建
 
-仓库里的 `dist/tacz-no-reload-1.2.0.jar` 是构建好的成品。想自己重新编译，可以用 JDK 21 和一份已安装好的 1.21.1 NeoForge + TaCZ 环境，Windows PowerShell：
+仓库里的 `dist/tacz-no-reload-1.2.1.jar` 是构建好的成品。想自己重新编译，可以用 JDK 21 和一份已安装好的 1.21.1 NeoForge + TaCZ 环境，Windows PowerShell：
 
 ```powershell
 .\build.ps1 `
@@ -82,6 +84,19 @@
 - `build.ps1` 直接调用 `javac` / `jar`，不需要 Gradle；它会从 `LibrariesDir` 读取 NeoForge 21.1.264 和 Mixin 等依赖，把成品输出到 `dist/`。
 - 如果 `JAVA_HOME` 已指向 JDK 21，可以省略 `-JdkHome`；库目录默认是 `%APPDATA%\.minecraft\libraries`。
 - 脚本里写死了本模组编译时使用的 NeoForge / 依赖版本（见脚本顶部的 `$NeoForgeVersion` 和路径）。升级这些依赖时请同步修改。
+
+## 更新日志
+
+### 1.2.1
+
+- 补上模组图标 `icon.png`，并在 `neoforge.mods.toml` 中通过 `logoFile = "icon.png"` 指定；游戏模组列表不再显示紫黑格子的「缺失纹理」占位图。
+- 作者信息统一为 `ganjiexin`。
+
+### 1.2.0
+
+- 用原版 `/gamerule taczNoReload true|false` 开关无换弹功能，规则随世界存档保存。
+- 激活后：弹匣不耗弹、换弹入口取消、空枪自动补满；保留手动拉栓枪的拉栓动作，minigun 无需背包子弹。
+- 覆盖 Mixin 补丁：`ModernKineticGunScriptAPI`、`AbstractGunItem`、`LivingEntityReload`、`LocalPlayerReload` 及玩家 tick 同步。
 
 ## 许可
 
