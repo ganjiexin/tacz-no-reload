@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.dsh.tacznoreload.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ModernKineticGunScriptAPIMixin",
+    "AbstractGunItemMixin",
+    "LivingEntityReloadMixin"
+  ],
+  "client": [
+    "LocalPlayerReloadMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
