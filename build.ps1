@@ -1,7 +1,7 @@
 #requires -Version 5.1
 <#
 .SYNOPSIS
-Builds dist/tacz-no-reload-1.2.0.jar without Gradle.
+Builds dist/tacz-no-reload-1.2.1.jar without Gradle.
 
 .DESCRIPTION
 Compiles src/main/java against the jars of a NeoForge 1.21.1 installation
@@ -34,12 +34,13 @@ param(
 
     [string]$LibrariesDir = (Join-Path $env:APPDATA '.minecraft\libraries'),
 
-    [string]$OutDir = (Join-Path $PSScriptRoot 'dist')
+    [string]$OutDir = ''
 )
 
 $ErrorActionPreference = 'Stop'
+if (-not $OutDir) { $OutDir = Join-Path $PSScriptRoot 'dist' }
 $NeoForgeVersion = '21.1.264'
-$Version = '1.2.0'
+$Version = '1.2.1'
 $LoaderVersion = '4.0.45'
 
 if (-not $JdkHome) { throw 'Pass -JdkHome or set JAVA_HOME to a JDK 21 installation.' }
