@@ -7,9 +7,10 @@ config = "tacznoreload.mixins.json"
 
 [[mods]]
 modId = "tacznoreload"
-version = "1.2.0"
+version = "1.2.1"
 displayName = "TaCZ No Reload"
-authors = "DSH"
+logoFile = "icon.png"
+authors = "ganjiexin"
 description = '''
 Makes TaCZ guns fire without ever reloading. Controlled by the vanilla-style
 boolean game rule taczNoReload (default false):
