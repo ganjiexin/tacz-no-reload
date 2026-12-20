@@ -1,0 +1,41 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mixins]]
+config = "tacznoreload.mixins.json"
+
+[[mods]]
+modId = "tacznoreload"
+version = "1.2.0"
+displayName = "TaCZ No Reload"
+authors = "DSH"
+description = '''
+Makes TaCZ guns fire without ever reloading. Controlled by the vanilla-style
+boolean game rule taczNoReload (default false):
+  /gamerule taczNoReload true   - activate for the whole world
+  /gamerule taczNoReload false  - restore normal ammo use and reloading
+While active, guns never spend magazine, inventory or ammo-box rounds, the reload key
+does nothing, and magazines are kept topped up. Manual-action guns still keep their bolt action.
+'''
+
+[[dependencies.tacznoreload]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.tacznoreload]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.tacznoreload]]
+modId = "tacz"
+type = "required"
+versionRange = "[1.1.8,1.2)"
+ordering = "AFTER"
+side = "BOTH"
